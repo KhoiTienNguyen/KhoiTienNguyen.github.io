@@ -38,6 +38,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
@@ -341,6 +342,10 @@
     .search-wrap input:focus {
       border-color: var(--chili);
       box-shadow: 0 0 0 3px rgba(184, 59, 40, 0.12);
+    }
+    .search-wrap input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
     }
     .search-icon {
       position: absolute;
@@ -1090,7 +1095,7 @@
             <a class="btn-primary" href="https://maps.app.goo.gl/581YbYAJmwfXURrcA" target="_blank" rel="noopener">
               Open Full Hanoi List in Google Maps ↗
             </a>
-            <a class="btn-secondary" href="#cheat-sheets">Must-Try &amp; Vocab</a>
+            <a class="btn-secondary" href="#cheat-sheets">Quick Menu Vocab</a>
           </div>
           <div class="hero-stats">
             <span><strong>49</strong> dishes &amp; drinks visualized</span>
@@ -1107,34 +1112,17 @@
     </div>
   </header>
 
-  <section class="container cheat-strip" id="cheat-sheets" aria-label="Quick start cheat sheets">
-    <details class="cheat-drawer" open>
-      <summary>
-        <span class="drawer-title-group">
-          <span class="drawer-tag">Start Here</span>
-          <span>Top Must-Try Shortlist (Rated 8+/10) — Tap to jump straight to a dish</span>
-        </span>
-        <span class="drawer-caret" aria-hidden="true">▾</span>
-      </summary>
-      <div class="drawer-body">
-        <div class="quick-jump-grid"><a class="quick-jump" href="#dish-bun-cha" data-jump="bun-cha"><span class="qj-score">9/10</span><span class="qj-name">Bún chả</span></a><a class="quick-jump" href="#dish-bun-rieu-cua" data-jump="bun-rieu-cua"><span class="qj-score">9/10</span><span class="qj-name">Bún riêu cua</span></a><a class="quick-jump" href="#dish-nem-chua-ran" data-jump="nem-chua-ran"><span class="qj-score">8.75/10</span><span class="qj-name">Nem chua rán</span></a><a class="quick-jump" href="#dish-ca-phe-nau-da" data-jump="ca-phe-nau-da"><span class="qj-score">8.5/10</span><span class="qj-name">Cà phê nâu đá</span></a><a class="quick-jump" href="#dish-trung-cut-lon" data-jump="trung-cut-lon"><span class="qj-score">8.5/10</span><span class="qj-name">Trứng cút lộn</span></a><a class="quick-jump" href="#dish-che-suong-sa-hat-luu" data-jump="che-suong-sa-hat-luu"><span class="qj-score">7.5–8.5/10</span><span class="qj-name">Chè sương sa hạt lựu</span></a><a class="quick-jump" href="#dish-xoi-thit" data-jump="xoi-thit"><span class="qj-score">8.25/10</span><span class="qj-name">Xôi thịt</span></a><a class="quick-jump" href="#dish-banh-mi-nuong-mat-ong" data-jump="banh-mi-nuong-mat-ong"><span class="qj-score">8/10</span><span class="qj-name">Bánh mì nướng mật ong</span></a><a class="quick-jump" href="#dish-ca-phe-muoi" data-jump="ca-phe-muoi"><span class="qj-score">8/10</span><span class="qj-name">Cà phê muối</span></a><a class="quick-jump" href="#dish-pho-bo" data-jump="pho-bo"><span class="qj-score">7.5–8/10</span><span class="qj-name">Phở bò</span></a><a class="quick-jump" href="#dish-thit-xien-nuong" data-jump="thit-xien-nuong"><span class="qj-score">7.5–8.5/10</span><span class="qj-name">Thịt xiên nướng</span></a><a class="quick-jump" href="#dish-oc-huong-sot-trung-muoi" data-jump="oc-huong-sot-trung-muoi"><span class="qj-score">8/10</span><span class="qj-name">Ốc hương sốt trứng muối</span></a><a class="quick-jump" href="#dish-oc-lan-luoc" data-jump="oc-lan-luoc"><span class="qj-score">8/10</span><span class="qj-name">Ốc lẫn luộc</span></a></div>
-        <div class="skip-reminder">
-          <strong>Easy skips in Hanoi:</strong> Save <em>Bún bò Huế</em> for central Vietnam (Hanoi bowls are ~7/10 vs 9.5 in Huế) and skip tourist brick-and-mortar <em>Bánh mì</em> shops (4–5/10; grab only from busy local carts).
-        </div>
-      </div>
-    </details>
-
+  <section class="container cheat-strip" id="cheat-sheets" aria-label="Quick menu vocabulary">
     <details class="cheat-drawer">
       <summary>
         <span class="drawer-title-group">
           <span class="drawer-tag tag-herb">On The Street</span>
-          <span>Quick Menu Vocabulary &amp; Smart 2-in-1 Neighborhood Combos</span>
+          <span>Quick Menu Vocabulary</span>
         </span>
         <span class="drawer-caret" aria-hidden="true">▾</span>
       </summary>
       <div class="drawer-body">
-        <div class="vocab-grid"><div class="vocab-item"><div class="vocab-vn">Tái / Chín</div><div class="vocab-en">Rare / Well-done beef</div><div class="vocab-where">Phở bò (say &#x27;tái chín&#x27; for both)</div></div><div class="vocab-item"><div class="vocab-vn">Đá / Nóng</div><div class="vocab-en">Iced / Hot</div><div class="vocab-where">Coffees (always get egg coffee nóng!)</div></div><div class="vocab-item"><div class="vocab-vn">Ít ngọt</div><div class="vocab-en">Less sweet</div><div class="vocab-where">Cà phê nâu đá &amp; drinks</div></div><div class="vocab-item"><div class="vocab-vn">Trộn</div><div class="vocab-en">Dry-mixed (tossed w/ sauce &amp; herbs)</div><div class="vocab-where">Phở gà trộn</div></div><div class="vocab-item"><div class="vocab-vn">Cuốn / Chiên / Xào</div><div class="vocab-en">Rolled / Deep-fried / Stir-fried</div><div class="vocab-where">Plated phở &amp; offal</div></div><div class="vocab-item"><div class="vocab-vn">Luộc / Nướng</div><div class="vocab-en">Boiled / Charcoal-grilled</div><div class="vocab-where">Ốc, quail eggs, offal, meats</div></div><div class="vocab-item"><div class="vocab-vn">Quẩy</div><div class="vocab-en">Crispy fried dough sticks</div><div class="vocab-where">Order on the side for phở bò, phở gà, bún riêu &amp; cháo</div></div><div class="vocab-item"><div class="vocab-vn">Dấm tỏi / Chanh ớt</div><div class="vocab-en">Garlic vinegar / Lime &amp; chili</div><div class="vocab-where">Taste phở plain first; lime+chili on phở bò #1, garlic vinegar on phở gà &amp; phở bò #2</div></div><div class="vocab-item"><div class="vocab-vn">Mắm tôm / Nước mắm</div><div class="vocab-en">Fermented shrimp paste / Fish sauce</div><div class="vocab-where">Bún đậu, chả cá, bún riêu (mix 50/50!)</div></div><div class="vocab-item"><div class="vocab-vn">Không lòng</div><div class="vocab-en">No offal / intestines</div><div class="vocab-where">Bún đậu mắm tôm customization</div></div><div class="vocab-item"><div class="vocab-vn">Xào me / Sốt trứng muối</div><div class="vocab-en">Tamarind glaze / Salted egg sauce</div><div class="vocab-where">Ốc &amp; trứng cút lộn</div></div></div>
-        <div class="combo-grid"><div class="combo-card"><div class="combo-title">3-in-1 Old Quarter Walk (63B–65B Lãn Ông)</div><p class="combo-detail">Eat dry-mixed chicken phở at Phở Gà Trộn Hạnh (65B Lãn Ông), then walk literally two steps next door to Blackbird Coffee (63B) for nâu đá.</p><div class="combo-links"><a href="https://www.google.com/maps/place/Ph%E1%BB%9F+Tr%E1%BB%99n/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135abbec24b3719:0xcaaa545e27644737!8m2!3d21.0353151!4d105.8485381!16s%2Fg%2F11h4146qwb" target="_blank" rel="noopener">Phở Gà Trộn Hạnh ↗</a> · <a href="https://www.google.com/maps/place/Blackbird+Coffee/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135ab40e1226bcf:0xa6e304c322b8e70b!8m2!3d21.0353033!4d105.8485326" target="_blank" rel="noopener">Blackbird Coffee ↗</a></div></div><div class="combo-card"><div class="combo-title">Plated Phở Triple Feast (Trúc Bạch Lake)</div><p class="combo-detail">Phở Cuốn Hưng Bền (118 Trấn Vũ) serves ALL THREE plated phở dishes (cuốn, chiên phồng, xào mềm) PLUS crispy ngô chiên in one lakeside meal.</p><div class="combo-links"><a href="https://www.google.com/maps/place/Ph%E1%BB%9F+Cu%E1%BB%91n+H%C6%B0ng+B%E1%BB%81n/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135ab3d0ac5c61f:0x39c72eb939067e3c!8m2!3d21.0447157!4d105.8412237!16s%2Fg%2F11tch9nh32" target="_blank" rel="noopener">Phở Cuốn Hưng Bền ↗</a></div></div><div class="combo-card"><div class="combo-title">Ốc + Street-Food Grazing Night (West Lake)</div><p class="combo-detail">Hit Ốc 29 Yên Phụ (best snacks + salted egg snails) or Ốc Phúng Phính (wider seafood + ngô chiên) to knock out snails, nem chua rán, and trứng cút lộn at one table.</p><div class="combo-links"><a href="https://www.google.com/maps/place/%E1%BB%90c+29+Y%C3%AAn+Ph%E1%BB%A5+-+%E1%BB%90c+Ngon+H%C3%A0+N%E1%BB%99i/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135abbb099c5175:0xb95bd5f3aada82d!8m2!3d21.0557003!4d105.835442!16s%2Fg%2F11l5c2_m6v" target="_blank" rel="noopener">Ốc 29 Yên Phụ ↗</a> · <a href="https://www.google.com/maps/place/Qu%C3%A1n+%E1%BB%90c+Ph%C3%BAng+Ph%C3%ADnh/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135ab1c0b61f9fd:0x412b9b14bbab8088!8m2!3d21.0519034!4d105.8126973!16s%2Fg%2F11f3n2g7gt" target="_blank" rel="noopener">Ốc Phúng Phính ↗</a></div></div><div class="combo-card"><div class="combo-title">Triple-Duty Hanoi Classics (Đồng Xuân Quán / Phở Đông)</div><p class="combo-detail">Đồng Xuân Quán (29A Hàng Vôi) covers phở gà, bún thang, and garlic fried duck; Phở Đông (11 Ngọc Khánh) covers phở gà (both styles), crispy/stir-fried phở, and garlic duck.</p><div class="combo-links"><a href="https://www.google.com/maps/place/%C4%90%E1%BB%93ng+Xu%C3%A2n+Qu%C3%A1n+-+%C4%90%E1%BA%B7c+s%E1%BA%A3n+Ngan+ph%E1%BB%91+c%E1%BB%95+-+Ph%E1%BB%9F+g%C3%A0+b%C3%BAn+thang/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135ab6103fda31b:0x284bd848c76dc0bc!8m2!3d21.0298575!4d105.8568189!16s%2Fg%2F11n2nswvr7" target="_blank" rel="noopener">Đồng Xuân Quán ↗</a> · <a href="https://www.google.com/maps/place/Ph%E1%BB%9F+%C4%90%C3%B4ng/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135ab730d443bcf:0x121308e5ddce86e1!8m2!3d21.0300564!4d105.8174811!16s%2Fg%2F11fsqlmmt7" target="_blank" rel="noopener">Phở Đông ↗</a></div></div></div>
+        <div class="vocab-grid"><div class="vocab-item"><div class="vocab-vn">Tái / Chín</div><div class="vocab-en">Rare / Well-done beef</div><div class="vocab-where">Phở bò (say &#x27;tái chín&#x27; for both)</div></div><div class="vocab-item"><div class="vocab-vn">Đá / Nóng</div><div class="vocab-en">Iced / Hot</div><div class="vocab-where">Coffees (hot is noticeably better for egg coffee)</div></div><div class="vocab-item"><div class="vocab-vn">Ít ngọt</div><div class="vocab-en">Less sweet</div><div class="vocab-where">Cà phê nâu đá &amp; drinks</div></div><div class="vocab-item"><div class="vocab-vn">Trộn</div><div class="vocab-en">Dry-mixed (tossed w/ sauce &amp; herbs)</div><div class="vocab-where">Phở gà trộn</div></div><div class="vocab-item"><div class="vocab-vn">Cuốn / Chiên / Xào</div><div class="vocab-en">Rolled / Deep-fried / Stir-fried</div><div class="vocab-where">Plated phở &amp; offal</div></div><div class="vocab-item"><div class="vocab-vn">Luộc / Nướng</div><div class="vocab-en">Boiled / Charcoal-grilled</div><div class="vocab-where">Ốc, quail eggs, offal, meats</div></div><div class="vocab-item"><div class="vocab-vn">Quẩy</div><div class="vocab-en">Crispy fried dough sticks</div><div class="vocab-where">Order on the side for phở bò, phở gà, bún riêu &amp; cháo</div></div><div class="vocab-item"><div class="vocab-vn">Dấm tỏi / Chanh ớt</div><div class="vocab-en">Garlic vinegar / Lime &amp; chili</div><div class="vocab-where">Taste phở plain first; lime+chili on phở bò #1, garlic vinegar on phở gà &amp; phở bò #2</div></div><div class="vocab-item"><div class="vocab-vn">Mắm tôm / Nước mắm</div><div class="vocab-en">Fermented shrimp paste / Fish sauce</div><div class="vocab-where">Bún đậu, chả cá, bún riêu (mix 50/50!)</div></div><div class="vocab-item"><div class="vocab-vn">Không lòng</div><div class="vocab-en">No offal / intestines</div><div class="vocab-where">Bún đậu mắm tôm customization</div></div><div class="vocab-item"><div class="vocab-vn">Xào me / Sốt trứng muối</div><div class="vocab-en">Tamarind glaze / Salted egg sauce</div><div class="vocab-where">Ốc &amp; trứng cút lộn</div></div></div>
       </div>
     </details>
   </section>
@@ -3349,7 +3337,7 @@
       data-meals="coffee"
       data-tier="worth-trying"
       data-score="7.0"
-      data-search="Cà phê trứng Hanoi whipped egg-yolk coffee Coffees Note: đá = iced · nóng = hot Coffee A Hanoi signature: dark robusta coffee tucked beneath a thick, warm, tiramisu-like cloud of whipped egg yolk, sugar, and condensed milk. Tourists go wild for it; locals realistically drink it maybe once or twice a year as a dessert in a cup (6.5–7.5/10 depending on the café). Definitely worth trying once — JUST GET IT HOT, not iced (iced is a modern gimmick and doesn&#x27;t work as well). Always order nóng (hot) — it arrives resting in a tiny bowl of hot water to stay warm. Spoon a bit of the custard foam, then stir gently. Order HOT (nóng), not cold — the warm custard texture is the entire point! Café Đinh Hoàn Kiếm Loading T Café Old Quarter Lermalermer Hoàn Kiếm">
+      data-search="Cà phê trứng Hanoi whipped egg-yolk coffee Coffees Note: đá = iced · nóng = hot Coffee A Hanoi signature: dark robusta coffee tucked beneath a thick, velvety layer of whipped egg yolk, sugar, and condensed milk. Tourists go wild for it; locals realistically drink it maybe once or twice a year as a dessert in a cup (6.5–7.5/10 depending on the café). Definitely worth trying once — hot is noticeably better than iced (iced is a newer invention; still not bad, just not as good as hot). Go for nóng (hot) for the best version — it arrives resting in a tiny bowl of hot water to stay warm (iced is okay too if you really want a cold drink). Spoon a bit of the custard foam, then stir gently. Hot (nóng) is noticeably better than iced (đá), though iced is still decent if you prefer a cold drink. Café Đinh Hoàn Kiếm Loading T Café Old Quarter Lermalermer Hoàn Kiếm">
       <div class="card-media" data-images="[{&quot;src&quot;: &quot;web_images/ca-phe-trung-01-hanoi-ca-phe-trung-hot-whipped-e.jpg&quot;, &quot;caption&quot;: &quot;Cà phê trứng nóng: classic Hanoi hot coffee topped with velvety golden whipped egg-yolk foam&quot;, &quot;domain&quot;: &quot;foodandwine.com&quot;, &quot;source&quot;: &quot;https://www.foodandwine.com/ca-phe-trung-vietnamese-egg-coffee-recipe-11923901&quot;, &quot;w&quot;: 1500, &quot;h&quot;: 1000}]" data-dish-title="Cà phê trứng">
         <img src="web_images/ca-phe-trung-01-hanoi-ca-phe-trung-hot-whipped-e.jpg" alt="Cà phê trứng nóng: classic Hanoi hot coffee topped with velvety golden whipped egg-yolk foam" width="1500" height="1000" loading="lazy" decoding="async" />
         <span class="score-badge score-worth-trying">6.5–7.5/10</span>
@@ -3363,12 +3351,12 @@
       <div class="card-body">
         <div class="card-kicker">
           <span class="meal-pill">Coffee</span>
-          <span class="verdict-pill verdict-worth-trying">Order It HOT!</span>
-          <span class="warn-chip warn-worth-trying">Order HOT</span>
+          <span class="verdict-pill verdict-worth-trying">Dessert in a Cup</span>
+          <span class="warn-chip warn-worth-trying">Best hot</span>
         </div>
         <h3 class="dish-title">Cà phê trứng</h3>
         <div class="dish-en">Hanoi whipped egg-yolk coffee</div>
-        <p class="dish-what">A Hanoi signature: dark robusta coffee tucked beneath a thick, warm, tiramisu-like cloud of whipped egg yolk, sugar, and condensed milk.</p>
+        <p class="dish-what">A Hanoi signature: dark robusta coffee tucked beneath a thick, velvety layer of whipped egg yolk, sugar, and condensed milk.</p>
 
         <div class="quick-pins" aria-label="Quick Google Maps links">
           <a class="pin-chip" href="https://www.google.com/maps/place/Cafe+Dinh/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135abbf8b1588c1:0x58689a7aebd1682d!8m2!3d21.0320036!4d105.8521694!16s%2Fg%2F1hm6bz5l2" target="_blank" rel="noopener" title="Café Đinh — Author&#x27;s pick: old-school classic by the lake"><span class="pin-icon" aria-hidden="true">⌖</span>Café Đinh</a><a class="pin-chip" href="https://www.google.com/maps/place/Loading+T+caf%C3%A9/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135abdb9ffc1219:0x97909dbd1492fbf6!8m2!3d21.0305219!4d105.8485013" target="_blank" rel="noopener" title="Loading T Café — Charming Old Quarter colonial house"><span class="pin-icon" aria-hidden="true">⌖</span>Loading T Café</a><button type="button" class="pin-more toggle-details-inline">+1 more</button>
@@ -3382,13 +3370,13 @@
         <div class="card-details" id="details-ca-phe-trung" hidden>
           <div class="detail-group take-box">
             <div class="detail-label">Colleague's honest take</div>
-            <p class="detail-text">Tourists go wild for it; locals realistically drink it maybe once or twice a year as a dessert in a cup (6.5–7.5/10 depending on the café). Definitely worth trying once — JUST GET IT HOT, not iced (iced is a modern gimmick and doesn&#x27;t work as well).</p>
+            <p class="detail-text">Tourists go wild for it; locals realistically drink it maybe once or twice a year as a dessert in a cup (6.5–7.5/10 depending on the café). Definitely worth trying once — hot is noticeably better than iced (iced is a newer invention; still not bad, just not as good as hot).</p>
           </div>
-          <div class="headsup-box"><span class="headsup-label">Heads-up</span> Order HOT (nóng), not cold — the warm custard texture is the entire point!</div>
+          <div class="headsup-box"><span class="headsup-label">Heads-up</span> Hot (nóng) is noticeably better than iced (đá), though iced is still decent if you prefer a cold drink.</div>
           <div class="detail-group">
             <div class="detail-label">How to order</div>
-            <p class="detail-text">Always order nóng (hot) — it arrives resting in a tiny bowl of hot water to stay warm. Spoon a bit of the custard foam, then stir gently.</p>
-            <div class="vendor-box"><div class="vendor-meta">SHOW OR SAY TO VENDOR</div><div class="vendor-phrase">Một cà phê trứng nóng</div><div class="vendor-en">1 HOT egg coffee</div><div class="vendor-actions"><button type="button" class="mini-btn copy-phrase" data-phrase="Một cà phê trứng nóng">Copy</button><button type="button" class="mini-btn show-big-btn" data-vn="Một cà phê trứng nóng" data-en="1 HOT egg coffee" data-dish="Cà phê trứng">Show Big</button></div></div>
+            <p class="detail-text">Go for nóng (hot) for the best version — it arrives resting in a tiny bowl of hot water to stay warm (iced is okay too if you really want a cold drink). Spoon a bit of the custard foam, then stir gently.</p>
+            <div class="vendor-box"><div class="vendor-meta">SHOW OR SAY TO VENDOR</div><div class="vendor-phrase">Một cà phê trứng nóng</div><div class="vendor-en">1 hot egg coffee</div><div class="vendor-actions"><button type="button" class="mini-btn copy-phrase" data-phrase="Một cà phê trứng nóng">Copy</button><button type="button" class="mini-btn show-big-btn" data-vn="Một cà phê trứng nóng" data-en="1 hot egg coffee" data-dish="Cà phê trứng">Show Big</button></div></div>
           </div>
           <div class="detail-group"><div class="detail-label">Where to eat it</div><ul class="spot-list"><li class="spot-item"><div class="spot-top"><a class="spot-link" href="https://www.google.com/maps/place/Cafe+Dinh/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135abbf8b1588c1:0x58689a7aebd1682d!8m2!3d21.0320036!4d105.8521694!16s%2Fg%2F1hm6bz5l2" target="_blank" rel="noopener">Café Đinh ↗</a><span class="area-pill">Hoàn Kiếm</span></div><div class="spot-role">Author&#x27;s pick: old-school classic by the lake</div></li><li class="spot-item"><div class="spot-top"><a class="spot-link" href="https://www.google.com/maps/place/Loading+T+caf%C3%A9/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135abdb9ffc1219:0x97909dbd1492fbf6!8m2!3d21.0305219!4d105.8485013" target="_blank" rel="noopener">Loading T Café ↗</a><span class="area-pill">Old Quarter</span></div><div class="spot-role">Charming Old Quarter colonial house</div></li><li class="spot-item"><div class="spot-top"><a class="spot-link" href="https://www.google.com/maps/place/Lermalermer/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135ab76bfb0291f:0x9d4a17b6b0f70c64!8m2!3d21.0286573!4d105.8402251" target="_blank" rel="noopener">Lermalermer ↗</a><span class="area-pill">Hoàn Kiếm</span></div><div class="spot-role">Egg coffee + creative specialty drinks</div></li></ul></div>
         </div>
