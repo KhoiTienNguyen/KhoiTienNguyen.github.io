@@ -870,112 +870,31 @@
     }
     .spot-role { font-size: 12.2px; color: var(--ink-soft); margin-top: 3px; }
 
-    /* ============ INTERACTIVE HANOI MAP & SPOT DIRECTORY ============ */
-    .map-section {
-      padding: 36px 0 28px;
-      border-top: 2px solid var(--border-strong);
-    }
-    .map-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .map-layout {
-      display: grid;
-      grid-template-columns: 1.15fr 0.95fr;
-      gap: 18px;
-      align-items: start;
-    }
-    .map-card {
+    /* ============ GOOGLE MAPS CALLOUT BANNER ============ */
+    .maps-callout {
+      margin-top: 28px;
+      padding: 20px 22px;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--chili);
       border-radius: var(--radius);
-      padding: 14px;
       box-shadow: var(--shadow);
-    }
-    .map-svg-wrap {
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #EDE6D6;
-    }
-    .map-svg-wrap svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .map-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 10px;
-      font-size: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .maps-callout h2 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin: 0 0 3px;
+    }
+    .maps-callout p {
+      margin: 0;
+      font-size: 13.8px;
       color: var(--ink-soft);
     }
-    .legend-dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      margin-right: 5px;
-      vertical-align: middle;
-    }
-    .map-pin { cursor: pointer; transition: transform 0.15s ease; }
-    .map-pin:hover circle.pin-dot { stroke-width: 3; }
-    .map-pin.is-selected circle.pin-ring { opacity: 1; }
-    .map-pin.is-dimmed { opacity: 0.2; }
-
-    .spot-directory {
-      max-height: 540px;
-      overflow-y: auto;
-      display: grid;
-      gap: 9px;
-      padding-right: 4px;
-    }
-    .dir-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 13px;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .dir-card:hover { border-color: var(--border-strong); background: var(--surface-warm); }
-    .dir-card.is-selected { border-color: var(--chili); background: var(--chili-soft); }
-    .dir-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .dir-name { font-weight: 700; font-size: 13.8px; color: var(--ink); }
-    .combo-badge {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      background: var(--herb);
-      color: #FFFDF9;
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .dir-meta { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
-    .dir-note { font-size: 12.5px; color: var(--ink-soft); margin: 5px 0 7px; }
-    .dir-dishes { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
-    .dir-dish-btn {
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .dir-dish-btn:hover { border-color: var(--chili); color: var(--chili); }
-    .dir-links { display: flex; gap: 10px; font-size: 12.2px; font-weight: 600; }
 
     /* ============ EMPTY STATE & CREDITS ============ */
     .empty-state {
@@ -1171,7 +1090,6 @@
             <a class="btn-primary" href="https://maps.app.goo.gl/581YbYAJmwfXURrcA" target="_blank" rel="noopener">
               Open Full Hanoi List in Google Maps ↗
             </a>
-            <a class="btn-secondary" href="#hanoi-map">Hanoi Spot Map (42)</a>
             <a class="btn-secondary" href="#cheat-sheets">Must-Try &amp; Vocab</a>
           </div>
           <div class="hero-stats">
@@ -3858,43 +3776,14 @@
       <button type="button" class="btn-secondary" id="resetFiltersBtn">Reset all filters</button>
     </div>
 
-    <section class="map-section" id="hanoi-map">
-      <div class="chapter-header">
-        <div class="chapter-kicker">GEOGRAPHIC FINDER · 42 PINNED VENUES</div>
-        <h2 class="chapter-title">Interactive Hanoi Food Map &amp; Spot Directory</h2>
-        <p class="chapter-sub">Most picks cluster inside a 15-minute Old Quarter walk. Tap any pin or spot to see every dish served there and open Google Maps.</p>
+    <section class="maps-callout" aria-label="Full Hanoi Google Maps list">
+      <div>
+        <h2>Find Every Spot Nearby in Google Maps</h2>
+        <p>Save the full Hanoi Food 2026 list (42 pinned shops &amp; cafés) straight into your Google Maps app for live walking directions.</p>
       </div>
-
-      <div class="map-controls">
-        <div class="chip-group" id="areaChips">
-          <button type="button" class="chip is-active" data-area="all">All Areas (42)</button>
-          <button type="button" class="chip" data-area="Old Quarter">Old Quarter</button>
-          <button type="button" class="chip" data-area="Hoàn Kiếm">Hoàn Kiếm</button>
-          <button type="button" class="chip" data-area="Trúc Bạch">Trúc Bạch</button>
-          <button type="button" class="chip" data-area="West Lake">West Lake</button>
-          <button type="button" class="chip" data-area="Ba Đình">Ba Đình</button>
-          <button type="button" class="chip" data-area="Đống Đa">Đống Đa</button>
-          <button type="button" class="chip" data-area="Hai Bà Trưng">Hai Bà Trưng</button>
-        </div>
-        <div class="chip-group" id="mapZoomGroup">
-          <button type="button" class="tool-btn is-active" data-zoom="central">All Central Hanoi</button>
-          <button type="button" class="tool-btn" data-zoom="oldquarter">Old Quarter Closeup</button>
-        </div>
-      </div>
-
-      <div class="map-layout">
-        <div class="map-card">
-          <div class="map-svg-wrap" id="hanoiSvgHost"></div>
-          <div class="map-legend">
-            <span><i class="legend-dot" style="background:#B83B28"></i>Main Dishes</span>
-            <span><i class="legend-dot" style="background:#256448"></i>Other Local</span>
-            <span><i class="legend-dot" style="background:#C88A1E"></i>Street &amp; Ốc</span>
-            <span><i class="legend-dot" style="background:#5C3D2E"></i>Coffee</span>
-            <span><i class="legend-dot" style="background:#8E4472"></i>Dessert</span>
-          </div>
-        </div>
-        <div class="spot-directory" id="spotDirectory" aria-label="Pinned restaurants and cafés"></div>
-      </div>
+      <a class="btn-primary" href="https://maps.app.goo.gl/581YbYAJmwfXURrcA" target="_blank" rel="noopener">
+        Open Full Hanoi List in Google Maps ↗
+      </a>
     </section>
 
     <section class="credits-section" id="credits">
@@ -3959,7 +3848,6 @@
 
   <script>
     (() => {
-      const SPOTS = [{"id": "pho-10-ly-quoc-su", "name": "Phở 10 Lý Quốc Sư", "short_name": "Phở 10 Lý Quốc Sư", "area": "Old Quarter", "address_hint": "Lý Quốc Sư, Hoàn Kiếm", "lat": 21.0304701, "lng": 105.84876, "maps_url": "https://www.google.com/maps/place/Pho+10+Ly+Quoc+Su/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135ab9588b10501:0xf8a3cc53d3aad1eb!8m2!3d21.0304701!4d105.84876", "menu_url": "", "note": "Easy, approachable first bowl for a visitor right near St. Joseph's Cathedral.", "cat": "main", "dishes": [{"slug": "pho-bo", "name": "Phở bò", "role": "Easy first bowl for a visitor", "score": "7.5–8/10"}]}, {"id": "pho-khoi-hoi", "name": "Phở Khôi Hói", "short_name": "Phở Khôi Hói", "area": "Old Quarter", "address_hint": "Hàng Vải, Hoàn Kiếm", "lat": 21.0357335, "lng": 105.8461831, "maps_url": "https://www.google.com/maps/place/Ph%E1%BB%9F+Kh%C3%B4i+H%C3%B3i/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135ab003d225009:0x53b75706c0b16dcf!8m2!3d21.0357335!4d105.8461831", "menu_url": "", "note": "More local beef phở stop in the Old Quarter; also listed for phở sốt vang.", "cat": "main", "dishes": [{"slug": "pho-bo", "name": "Phở bò", "role": "More local Old Quarter stop", "score": "7.5–8/10"}, {"slug": "pho-sot-vang", "name": "Phở sốt vang", "role": "Old Quarter phở shop (untested for sốt vang)", "score": "7–7.5/10"}]}, {"id": "pho-bo-ho-loi", "name": "Phở Bò Hồ Lợi", "short_name": "Phở Bò Hồ Lợi", "area": "West Lake", "address_hint": "North West Lake / Tây Hồ", "lat": 21.0874024, "lng": 105.806173, "maps_url": "https://www.google.com/maps/place/Ph%E1%BB%9F+B%C3%B2+H%E1%BB%93+L%E1%BB%A3i/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135aa9605f89a03:0xc6d82a4a42e7deb9!8m2!3d21.0874024!4d105.806173", "menu_url": "", "note": "More local beef phở spot up north; also serves phở sốt vang.", "cat": "main", "dishes": [{"slug": "pho-bo", "name": "Phở bò", "role": "More local West Lake stop", "score": "7.5–8/10"}, {"slug": "pho-sot-vang", "name": "Phở sốt vang", "role": "West Lake phở shop (untested for sốt vang)", "score": "7–7.5/10"}]}, {"id": "pho-ga-lam", "name": "Phở Gà Lâm", "short_name": "Phở Gà Lâm", "area": "Đống Đa", "address_hint": "Đống Đa", "lat": 21.0153381, "lng": 105.8138505, "maps_url": "https://www.google.com/maps/place/Ph%E1%BB%9F+g%C3%A0+L%C3%A2m/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135ab00511dfbd3:0x269ab98a29eee9ee!8m2!3d21.0153381!4d105.8138505!16s%2Fg%2F11vz7lyxhk", "menu_url": "", "note": "Multi-dish stop: chicken phở (broth & dry mixed) plus bún thang.", "cat": "main", "dishes": [{"slug": "pho-ga", "name": "Phở gà & Phở gà trộn", "role": "Both broth & dry mixed", "score": "7.25–7.5/10"}, {"slug": "bun-thang", "name": "Bún thang", "role": "Đống Đa", "score": "5/10"}]}, {"id": "pho-dong", "name": "Phở Đông, 11 Ngọc Khánh", "short_name": "Phở Đông", "area": "Ba Đình", "address_hint": "11 Ngọc Khánh, Ba Đình", "lat": 21.0300564, "lng": 105.8174811, "maps_url": "https://www.google.com/maps/place/Ph%E1%BB%9F+%C4%90%C3%B4ng/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135ab730d443bcf:0x121308e5ddce86e1!8m2!3d21.0300564!4d105.8174811!16s%2Fg%2F11fsqlmmt7", "menu_url": "", "note": "Versatile spot: both chicken phở styles, crispy & stir-fried phở, and garlic fried duck.", "cat": "main", "dishes": [{"slug": "pho-ga", "name": "Phở gà & Phở gà trộn", "role": "Both broth & dry mixed", "score": "7.25–7.5/10"}, {"slug": "pho-chien-gion", "name": "Phở chiên giòn / Phở chiên phồng", "role": "Serves crispy & stir-fried styles (11 Ngọc Khánh)", "score": "7.5/10"}, {"slug": "pho-xao-mem", "name": "Phở chiên trứng / Phở xào mềm", "role": "Serves crispy & stir-fried styles", "score": "7.25/10"}, {"slug": "ngan-chay-toi", "name": "Ngan cháy tỏi", "role": "11 Ngọc Khánh (Ba Đình)", "score": "7.75/10"}]}, {"id": "pho-pho-co-thuy-thai", "name": "Phở Phố Cổ Thuý Thái", "short_name": "Phở Thuý Thái", "area": "Old Quarter", "address_hint": "Old Quarter, Hoàn Kiếm", "lat": 21.0385315, "lng": 105.8517358, "maps_url": "https://www.google.com/maps/place/Ph%E1%BB%9F+Ph%E1%BB%91+C%E1%BB%95+Thu%C3%BD+Th%C3%A1i/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135ab17bc9282e9:0xa4ca36cec5f32c0d!8m2!3d21.0385315!4d105.8517358!16s%2Fg%2F11fm4_2_gg", "menu_url": "", "note": "Chicken phở in broth and phở sốt vang right in the Old Quarter.", "cat": "main", "dishes": [{"slug": "pho-ga", "name": "Phở gà & Phở gà trộn", "role": "Broth style", "score": "7.25–7.5/10"}, {"slug": "pho-sot-vang", "name": "Phở sốt vang", "role": "Old Quarter phở shop (untested for sốt vang)", "score": "7–7.5/10"}]}, {"id": "dong-xuan-quan", "name": "Đồng Xuân Quán, 29A Hàng Vôi", "short_name": "Đồng Xuân Quán", "area": "Hoàn Kiếm", "address_hint": "29A Hàng Vôi, Hoàn Kiếm", "lat": 21.0298575, "lng": 105.8568189, "maps_url": "https://www.google.com/maps/place/%C4%90%E1%BB%93ng+Xu%C3%A2n+Qu%C3%A1n+-+%C4%90%E1%BA%B7c+s%E1%BA%A3n+Ngan+ph%E1%BB%91+c%E1%BB%95+-+Ph%E1%BB%9F+g%C3%A0+b%C3%BAn+thang/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135ab6103fda31b:0x284bd848c76dc0bc!8m2!3d21.0298575!4d105.8568189!16s%2Fg%2F11n2nswvr7", "menu_url": "", "note": "One-stop Hanoi triple: chicken phở broth, bún thang, and crispy garlic duck.", "cat": "main", "dishes": [{"slug": "pho-ga", "name": "Phở gà & Phở gà trộn", "role": "Broth style", "score": "7.25–7.5/10"}, {"slug": "bun-thang", "name": "Bún thang", "role": "29A Hàng Vôi", "score": "5/10"}, {"slug": "ngan-chay-toi", "name": "Ngan cháy tỏi", "role": "29A Hàng Vôi (Old Quarter / Hoàn Kiếm)", "score": "7.75/10"}]}, {"id": "pho-ga-tron-hanh", "name": "Phở Gà Trộn Hạnh, 65B Lãn Ông", "short_name": "Phở Gà Trộn Hạnh", "area": "Old Quarter", "address_hint": "65B Lãn Ông (next door to Blackbird Coffee!)", "lat": 21.0353151, "lng": 105.8485381, "maps_url": "https://www.google.com/maps/place/Ph%E1%BB%9F+Tr%E1%BB%99n/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135abbec24b3719:0xcaaa545e27644737!8m2!3d21.0353151!4d105.8485381!16s%2Fg%2F11h4146qwb", "menu_url": "", "note": "Specialist for dry-mixed chicken phở; literally steps from Blackbird Coffee (63B).", "cat": "main", "dishes": [{"slug": "pho-ga", "name": "Phở gà & Phở gà trộn", "role": "Dry mixed specialist (65B Lãn Ông)", "score": "7.25–7.5/10"}]}, {"id": "bun-dau-tuan-troc", "name": "Bún Đậu Mẹt Tuấn Trọc", "short_name": "Bún Đậu Tuấn Trọc", "area": "Old Quarter", "address_hint": "North Old Quarter, Hoàn Kiếm", "lat": 21.0414059, "lng": 105.845758, "maps_url": "https://www.google.com/maps/place/B%C3%BAn+%C4%90%E1%BA%ADu+M%E1%BA%B9t+Tu%E1%BA%A5n+tr%E1%BB%8Dc/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135abba17a9d09b:0x8003b083e6cfe077!8m2!3d21.0414059!4d105.845758", "menu_url": "", "note": "Pinned bamboo-tray bún đậu mắm tôm spot.", "cat": "main", "dishes": [{"slug": "bun-dau-mam-tom", "name": "Bún đậu mắm tôm", "role": "Recommended bamboo-tray spot", "score": "7/10"}]}, {"id": "bun-rieu-co-hoan", "name": "Bún Riêu Cô Hoàn, 47 Hàng Lược", "short_name": "Bún Riêu Cô Hoàn", "area": "Old Quarter", "address_hint": "47 Hàng Lược, Old Quarter", "lat": 21.0376396, "lng": 105.8481317, "maps_url": "https://www.google.com/maps/place/B%C3%BAn+Ri%C3%AAu+C%C3%B4+Ho%C3%A0n+47+H%C3%A0ng+L%C6%B0%E1%BB%A3c/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135ab007d8bceaf:0xe16d58cc120b808b!8m2!3d21.0376396!4d105.8481317!16s%2Fg%2F11z2vnjckb", "menu_url": "", "note": "Author's go-to Hanoi bowl (new, cleaner 47 Hàng Lược location after an earlier hygiene crackdown).", "cat": "main", "dishes": [{"slug": "bun-rieu-cua", "name": "Bún riêu cua", "role": "Author's unbeatable #1 spot (47 Hàng Lược)", "score": "9/10"}]}, {"id": "banh-cuon-ba-xuan", "name": "Bánh Cuốn Bà Xuân", "short_name": "Bánh Cuốn Bà Xuân", "area": "Old Quarter", "address_hint": "North Old Quarter / Hòe Nhai", "lat": 21.0421987, "lng": 105.8477122, "maps_url": "https://www.google.com/maps/place/B%C3%A1nh+Cu%E1%BB%91n+B%C3%A0+Xu%C3%A2n/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135abb9e407b5c5:0x25aeb4029c094866!8m2!3d21.0421987!4d105.8477122", "menu_url": "", "note": "Classic steamed rice-roll spot near the north edge of the Old Quarter.", "cat": "main", "dishes": [{"slug": "banh-cuon", "name": "Bánh cuốn", "role": "Old Quarter north edge", "score": "4/10"}]}, {"id": "banh-cuon-ba-hoanh", "name": "Bánh Cuốn Bà Hoành", "short_name": "Bánh Cuốn Bà Hoành", "area": "Hai Bà Trưng", "address_hint": "Tô Hiến Thành, Hai Bà Trưng", "lat": 21.0135762, "lng": 105.8495642, "maps_url": "https://www.google.com/maps/place/B%C3%A1nh+Cu%E1%BB%91n+B%C3%A0+Ho%C3%A0nh/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135ab8c7e2f4b67:0xb68ad143ef18ed7d!8m2!3d21.0135762!4d105.8495642", "menu_url": "", "note": "Long-running bánh cuốn institution south of Hoàn Kiếm.", "cat": "main", "dishes": [{"slug": "banh-cuon", "name": "Bánh cuốn", "role": "Classic Hai Bà Trưng institution", "score": "4/10"}]}, {"id": "quan-xoi-tho-nhuom", "name": "Quán Xôi Thợ Nhuộm", "short_name": "Xôi Thợ Nhuộm", "area": "Hoàn Kiếm", "address_hint": "Thợ Nhuộm, Hoàn Kiếm", "lat": 21.0271807, "lng": 105.8447884, "maps_url": "https://www.google.com/maps/place/Qu%C3%A1n+X%C3%B4i+Th%E1%BB%A3+Nhu%E1%BB%99m/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135ab96eeacb80f:0x31577ccfba74db2d!8m2!3d21.0271807!4d105.8447884", "menu_url": "", "note": "Top breakfast sticky rice spot; load it up with the full combo and extra meat sauce.", "cat": "main", "dishes": [{"slug": "xoi-thit", "name": "Xôi thịt", "role": "Pinned breakfast sticky rice stop", "score": "8.25/10"}]}, {"id": "cha-ca-lang-ngon-3b", "name": "Chả Cá Lăng Ngon 3B (Branch 1)", "short_name": "Chả Cá Lăng Ngon 3B", "area": "Old Quarter", "address_hint": "Old Quarter, Hoàn Kiếm", "lat": 21.0351175, "lng": 105.8459455, "maps_url": "https://www.google.com/maps/place/Ch%E1%BA%A3+C%C3%A1+L%C4%83ng+Ngon+3B+c%C6%A1+s%E1%BB%9F+1/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135abef8a543467:0xdd3627df458678f0!8m2!3d21.0351175!4d105.8459455!16s%2Fg%2F11ltdn112n", "menu_url": "", "note": "Sit-down dinner pick for sizzling turmeric fish with dill.", "cat": "main", "dishes": [{"slug": "cha-ca-la-vong", "name": "Chả cá Lã Vọng", "role": "Branch 1 in the Old Quarter", "score": "7/10"}]}, {"id": "pho-cuon-hung-ben", "name": "Phở Cuốn Hưng Bền, 118 Trấn Vũ", "short_name": "Phở Cuốn Hưng Bền", "area": "Trúc Bạch", "address_hint": "118 Trấn Vũ, Trúc Bạch lakeside", "lat": 21.0447157, "lng": 105.8412237, "maps_url": "https://www.google.com/maps/place/Ph%E1%BB%9F+Cu%E1%BB%91n+H%C6%B0ng+B%E1%BB%81n/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135ab3d0ac5c61f:0x39c72eb939067e3c!8m2!3d21.0447157!4d105.8412237!16s%2Fg%2F11tch9nh32", "menu_url": "", "note": "Serves ALL THREE plated phở dishes plus crispy fried sweetcorn (ngô chiên).", "cat": "local", "dishes": [{"slug": "pho-cuon", "name": "Phở cuốn", "role": "Has ALL 3 plated phở styles (118 Trấn Vũ)", "score": "7/10"}, {"slug": "pho-chien-gion", "name": "Phở chiên giòn / Phở chiên phồng", "role": "Has ALL 3 plated phở styles", "score": "7.5/10"}, {"slug": "pho-xao-mem", "name": "Phở chiên trứng / Phở xào mềm", "role": "Has ALL 3 plated phở styles", "score": "7.25/10"}, {"slug": "ngo-chien", "name": "Ngô chiên", "role": "Trúc Bạch plated-phở spot", "score": "7.5/10"}]}, {"id": "bun-oc-suon-57-hbt", "name": "Bún Ốc Sườn, 57 Hai Bà Trưng", "short_name": "Bún Ốc Sườn 57 HBT", "area": "Hoàn Kiếm", "address_hint": "57 Hai Bà Trưng, Hoàn Kiếm", "lat": 21.026726, "lng": 105.8441899, "maps_url": "https://www.google.com/maps/place/B%C3%9AN+%E1%BB%90C+S%C6%AF%E1%BB%9CN+,+SNAIL+AND+RIB+NOODLES/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135ab0065d9b639:0x2d3250cad54665c3!8m2!3d21.026726!4d105.8441899", "menu_url": "", "note": "Tangy snail-and-pork-rib noodle soup, right near Quán Xôi Thợ Nhuộm.", "cat": "street", "dishes": [{"slug": "bun-oc-suon", "name": "Bún ốc sườn", "role": "57 Hai Bà Trưng", "score": "7.5/10"}]}, {"id": "bun-moc-21-hang-hanh", "name": "Bún Mọc, 21 Hàng Hành", "short_name": "Bún Mọc 21 Hàng Hành", "area": "Old Quarter", "address_hint": "21 Hàng Hành, Hoàn Kiếm", "lat": 21.0315183, "lng": 105.8506013, "maps_url": "https://www.google.com/maps/place/B%C3%BAn+M%E1%BB%8Dc+21+H%C3%A0ng+H%C3%A0nh/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135ab708ead0407:0xfec0bfb69be0a8b9!8m2!3d21.0315183!4d105.8506013", "menu_url": "", "note": "Classic alley stop just off Hoàn Kiếm Lake for light pork-meatball soup.", "cat": "local", "dishes": [{"slug": "bun-moc", "name": "Bún mọc", "role": "21 Hàng Hành", "score": "4.5/10"}]}, {"id": "phuong-beo-my-van-than", "name": "Phương Béo Mỳ Vằn Thắn", "short_name": "Phương Béo", "area": "Old Quarter", "address_hint": "Old Quarter, Hoàn Kiếm", "lat": 21.037225, "lng": 105.8519701, "maps_url": "https://www.google.com/maps/place/Ph%C6%B0%C6%A1ng+B%C3%A9o+M%E1%BB%B3+V%E1%BA%B1n+Th%E1%BA%AFn/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135ab9da11d7d47:0x2a85b1139ad03c95!8m2!3d21.037225!4d105.8519701", "menu_url": "", "note": "Pinned stop for Hanoi-style wonton egg-noodle soup.", "cat": "local", "dishes": [{"slug": "my-van-than", "name": "Mỳ vằn thắn", "role": "Old Quarter", "score": "5.5/10"}]}, {"id": "ga-tan-mai-huong", "name": "Gà Tần Mai Hương", "short_name": "Gà Tần Mai Hương", "area": "Old Quarter", "address_hint": "Old Quarter, Hoàn Kiếm", "lat": 21.0390877, "lng": 105.8470665, "maps_url": "https://www.google.com/maps/place/Qu%C3%A1n+G%C3%A0+T%E1%BA%A7n+Mai+H%C6%B0%C6%A1ng/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135abb97c40d791:0x59ec4077780e50c7!8m2!3d21.0390877!4d105.8470665", "menu_url": "", "note": "Go here for the straight herbal stewed chicken.", "cat": "local", "dishes": [{"slug": "ga-tan", "name": "Gà tần / Mỳ gà tần", "role": "For the pure herbal stew", "score": "3/10"}]}, {"id": "my-ga-tan-24-thuy-lien", "name": "Mỳ Gà Tần 24 (Thùy Liên)", "short_name": "Mỳ Gà Tần 24", "area": "Old Quarter", "address_hint": "24 Hàng Bồ, Old Quarter", "lat": 21.0340307, "lng": 105.8496598, "maps_url": "https://www.google.com/maps/place/M%E1%BB%B3+G%C3%A0+T%E1%BA%A7n+24+(Th%C3%B9y+Li%C3%AAn)/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135abbf047539df:0x8687e28a4175811c!8m2!3d21.0340307!4d105.8496598", "menu_url": "", "note": "Go here for the instant-noodle bowl version (mỳ gà tần).", "cat": "local", "dishes": [{"slug": "ga-tan", "name": "Gà tần / Mỳ gà tần", "role": "For the noodle bowl (mỳ gà tần)", "score": "3/10"}]}, {"id": "com-rang-xa-xiu-trang-tien", "name": "Cơm Rang Xá Xíu Tràng Tiền", "short_name": "Cơm Rang Tràng Tiền", "area": "Hoàn Kiếm", "address_hint": "Tràng Tiền, Hoàn Kiếm", "lat": 21.0251109, "lng": 105.8540348, "maps_url": "https://www.google.com/maps/place/Com+Rang+Xa+Xiu+Trang+Tien/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135abc4136547ab:0xe322a08544d8616a!8m2!3d21.0251109!4d105.8540348!16s%2Fg%2F11v0gzqcqs", "menu_url": "", "note": "Serves both pickled-mustard beef fried rice and char siu fried rice.", "cat": "local", "dishes": [{"slug": "com-rang-dua-bo", "name": "Cơm rang dưa bò (+ Cơm rang xá xíu)", "role": "Serves both dưa bò & char siu", "score": "7.5/10"}]}, {"id": "quan-cay-si", "name": "Quán Cây Si", "short_name": "Quán Cây Si", "area": "Hoàn Kiếm", "address_hint": "Tống Duy Tân area, Hoàn Kiếm", "lat": 21.0288604, "lng": 105.8431562, "maps_url": "https://www.google.com/maps/place/Qu%C3%A1n+C%C3%A2y+Si/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135ab964d220cc9:0xc0ad50f011f8bd0f!8m2!3d21.0288604!4d105.8431562", "menu_url": "", "note": "Go here for cơm rang dưa bò — author tip: go heavy on soy sauce and chili sauce.", "cat": "local", "dishes": [{"slug": "com-rang-dua-bo", "name": "Cơm rang dưa bò (+ Cơm rang xá xíu)", "role": "Go here for dưa bò — load up on soy & chili sauce", "score": "7.5/10"}]}, {"id": "chao-thang-71-phung-hung", "name": "Cháo Thắng, 71 Phùng Hưng", "short_name": "Cháo Thắng", "area": "Old Quarter", "address_hint": "71 Phùng Hưng, Hoàn Kiếm", "lat": 21.0364723, "lng": 105.8461539, "maps_url": "https://www.google.com/maps/place/Ch%C3%A1o+Th%E1%BA%AFng+-+Ph%C3%B9ng+H%C6%B0ng/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135ab8fa2134d5b:0x3c74b00f6b5f18bb!8m2!3d21.0364723!4d105.8461539!16s%2Fg%2F11jwsrdyrb", "menu_url": "", "note": "Pinned Old Quarter spot for smooth pork-rib rice porridge.", "cat": "local", "dishes": [{"slug": "chao-suon", "name": "Cháo sườn", "role": "71 Phùng Hưng (Old Quarter)", "score": "6–7.5/10"}]}, {"id": "long-ngon-dong-da", "name": "Lòng Ngon Đống Đa, 31 Ô Chợ Dừa", "short_name": "Lòng Ngon Đống Đa", "area": "Đống Đa", "address_hint": "31 Ô Chợ Dừa, Đống Đa", "lat": 21.0191835, "lng": 105.8281892, "maps_url": "https://www.google.com/maps/place/L%C3%B2ng+ngon+%C4%90%E1%BB%91ng+%C4%90a+31+%C3%94+Ch%E1%BB%A3+D%E1%BB%ABa/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135abc4183e467d:0xfca213cc91b1e2f3!8m2!3d21.0191835!4d105.8281892", "menu_url": "", "note": "Dedicated spot for boiled and stir-fried pork offal.", "cat": "local", "dishes": [{"slug": "long-lon", "name": "Lòng lợn", "role": "31 Ô Chợ Dừa, Đống Đa", "score": "5/10"}]}, {"id": "lau-bo-nhung-dam-777", "name": "Lẩu Bò Nhúng Dấm 777", "short_name": "Lẩu Bò 777", "area": "Hai Bà Trưng", "address_hint": "Hai Bà Trưng", "lat": 21.007742, "lng": 105.8459224, "maps_url": "https://www.google.com/maps/place/L%E1%BA%A9u+b%C3%B2+nh%C3%BAng+d%E1%BA%A5m+n%C6%B0%E1%BB%9Bc+d%E1%BB%ABa+777/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135ad8d7ce660cb:0x46d195b2162e9ca3!8m2!3d21.007742!4d105.8459224", "menu_url": "", "note": "Tangy vinegar-and-coconut beef hotpot for sharing.", "cat": "local", "dishes": [{"slug": "lau-bo-nhung-dam", "name": "Lẩu bò nhúng dấm", "role": "Hai Bà Trưng", "score": "7.75/10 (hotpot avg)"}]}, {"id": "minh-anh-quan-lau-cua", "name": "Minh Anh Quán (Lẩu Cua)", "short_name": "Minh Anh Quán", "area": "Trúc Bạch", "address_hint": "Near Trúc Bạch / Quán Thánh", "lat": 21.0422915, "lng": 105.8399678, "maps_url": "https://www.google.com/maps/place/Minh+Anh+Qu%C3%A1n+L%E1%BA%A9u+Cua/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135aba54f7421a9:0xc055ece7ca3ed167!8m2!3d21.0422915!4d105.8399678", "menu_url": "", "note": "Vietnamese freshwater crab hotpot.", "cat": "local", "dishes": [{"slug": "lau-cua", "name": "Lẩu cua", "role": "Near Trúc Bạch / Quán Thánh", "score": "7.75/10 (hotpot avg)"}]}, {"id": "lau-ech-ha-my", "name": "Lẩu Ếch Hà My", "short_name": "Lẩu Ếch Hà My", "area": "Ba Đình", "address_hint": "Ba Đình", "lat": 21.03355, "lng": 105.8274215, "maps_url": "https://www.google.com/maps/place/L%E1%BA%A9u+%E1%BA%BEch+H%C3%A0+My/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135ab3e6929ebcf:0x85e701d3dd555f5!8m2!3d21.03355!4d105.8274215", "menu_url": "", "note": "Frog-and-bamboo-shoot hotpot.", "cat": "local", "dishes": [{"slug": "lau-ech", "name": "Lẩu ếch", "role": "Ba Đình", "score": "7.75/10 (hotpot avg)"}]}, {"id": "lau-chim-hang-chai", "name": "Lẩu Chim Hàng Chai", "short_name": "Lẩu Chim Hàng Chai", "area": "Old Quarter", "address_hint": "Hàng Chai, Old Quarter", "lat": 21.0374989, "lng": 105.8477601, "maps_url": "https://www.google.com/maps/place/L%E1%BA%A9u+Chim+H%C3%A0ng+Chai/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135abb1b70c08dd:0xf2782003fd8d3a3b!8m2!3d21.0374989!4d105.8477601", "menu_url": "", "note": "Small-bird hotpot in the Old Quarter; ask which bird they're serving.", "cat": "local", "dishes": [{"slug": "lau-chim", "name": "Lẩu chim", "role": "Hàng Chai, Old Quarter", "score": "7.75/10 (hotpot avg)"}]}, {"id": "oc-29-yen-phu", "name": "Ốc 29 Yên Phụ, 176 Yên Phụ nhỏ", "short_name": "Ốc 29 Yên Phụ", "area": "West Lake", "address_hint": "176 Yên Phụ nhỏ, Tây Hồ", "lat": 21.0557003, "lng": 105.835442, "maps_url": "https://www.google.com/maps/place/%E1%BB%90c+29+Y%C3%AAn+Ph%E1%BB%A5+-+%E1%BB%90c+Ngon+H%C3%A0+N%E1%BB%99i/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135abbb099c5175:0xb95bd5f3aada82d!8m2!3d21.0557003!4d105.835442!16s%2Fg%2F11l5c2_m6v", "menu_url": "https://food.be.com.vn/ha-noi/oc-29-oc-hai-san-do-an-vat-yen-phu-69668", "note": "Author's pick for street-food-style snacks: boiled, coconut & salted egg snails + nem chua rán + tamarind quail eggs.", "cat": "street", "dishes": [{"slug": "oc-lan-luoc", "name": "Ốc lẫn luộc", "role": "Author's pick for street-food snacks (+ Menu)", "score": "8/10"}, {"slug": "oc-len-sot-dua", "name": "Ốc len sốt dừa / xào dừa", "role": "176 Yên Phụ nhỏ (+ Menu)", "score": "7.25/10"}, {"slug": "oc-huong-sot-trung-muoi", "name": "Ốc hương sốt trứng muối", "role": "Confirmed on menu (+ Menu)", "score": "8/10"}, {"slug": "nem-chua-ran", "name": "Nem chua rán", "role": "Also served here", "score": "8.75/10"}, {"slug": "trung-cut-lon", "name": "Trứng cút lộn", "role": "Tamarind version", "score": "8.5/10"}]}, {"id": "oc-phung-phinh", "name": "Ốc Phúng Phính, 167 Trích Sài", "short_name": "Ốc Phúng Phính", "area": "West Lake", "address_hint": "167 Trích Sài, West Lake shore", "lat": 21.0519034, "lng": 105.8126973, "maps_url": "https://www.google.com/maps/place/Qu%C3%A1n+%E1%BB%90c+Ph%C3%BAng+Ph%C3%ADnh/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135ab1c0b61f9fd:0x412b9b14bbab8088!8m2!3d21.0519034!4d105.8126973!16s%2Fg%2F11f3n2g7gt", "menu_url": "https://webreview.vn/oc-phung-phinh-trich-sai.html", "note": "Author's pick for a wider seafood spread: boiled, tamarind & coconut snails + nem chua rán + boiled/tamarind quail eggs + ngô chiên.", "cat": "street", "dishes": [{"slug": "oc-lan-luoc", "name": "Ốc lẫn luộc", "role": "Author's pick for wider seafood spread (+ Menu)", "score": "8/10"}, {"slug": "oc-lan-xao-me", "name": "Ốc lẫn xào me", "role": "Serves tamarind snails (+ Menu)", "score": "7/10"}, {"slug": "oc-len-sot-dua", "name": "Ốc len sốt dừa / xào dừa", "role": "167 Trích Sài (+ Menu)", "score": "7.25/10"}, {"slug": "nem-chua-ran", "name": "Nem chua rán", "role": "Also served here", "score": "8.75/10"}, {"slug": "trung-cut-lon", "name": "Trứng cút lộn", "role": "Boiled or tamarind", "score": "8.5/10"}, {"slug": "ngo-chien", "name": "Ngô chiên", "role": "West Lake ốc shop", "score": "7.5/10"}]}, {"id": "oc-32-kham-thien", "name": "Ốc 32, 52 Khâm Thiên", "short_name": "Ốc 32 Khâm Thiên", "area": "Đống Đa", "address_hint": "52 Khâm Thiên, Đống Đa", "lat": 21.0190984, "lng": 105.8387364, "maps_url": "https://www.google.com/maps/place/%E1%BB%90c+32/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135ab0040a4a5e7:0x2a5cd07b2d902448!8m2!3d21.0190984!4d105.8387364!16s%2Fg%2F11yrlx7ym1", "menu_url": "", "note": "Snails, nem chua rán, and trứng cút lộn (ask which preparations are available that evening).", "cat": "street", "dishes": [{"slug": "oc-lan-luoc", "name": "Ốc lẫn luộc", "role": "Đống Đa option (ask available styles)", "score": "8/10"}, {"slug": "oc-lan-xao-me", "name": "Ốc lẫn xào me", "role": "Ask if available that night", "score": "7/10"}, {"slug": "oc-huong-sot-trung-muoi", "name": "Ốc hương sốt trứng muối", "role": "Ask if available", "score": "8/10"}, {"slug": "nem-chua-ran", "name": "Nem chua rán", "role": "Also served here", "score": "8.75/10"}, {"slug": "trung-cut-lon", "name": "Trứng cút lộn", "role": "Ask available styles", "score": "8.5/10"}]}, {"id": "nem-chua-ran-36-tam-thuong", "name": "Nem Chua Rán, 36 Tạm Thương", "short_name": "Nem Chua Rán 36 Tạm Thương", "area": "Old Quarter", "address_hint": "36 Ngõ Tạm Thương, Old Quarter", "lat": 21.0311814, "lng": 105.8479626, "maps_url": "https://www.google.com/maps/place/Nem+Chua+Ran+Store+-+36+Tam+Thuong/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135abbe1fcbc1dd:0x123f6ee5a398065d!8m2!3d21.0311814!4d105.8479626", "menu_url": "", "note": "Famous Old Quarter alley dedicated to Hanoi's street-food GOAT.", "cat": "street", "dishes": [{"slug": "nem-chua-ran", "name": "Nem chua rán", "role": "Famous Old Quarter specialist alley (36 Tạm Thương)", "score": "8.75/10"}]}, {"id": "ngo-gach-sidewalk-grill", "name": "Ngõ Gạch Night Sidewalk Grill (21 Ngõ Gạch)", "short_name": "21 Ngõ Gạch (Night Grill)", "area": "Old Quarter", "address_hint": "21 Ngõ Gạch sidewalk (evening setup)", "lat": 21.0364104, "lng": 105.8499599, "maps_url": "https://maps.app.goo.gl/e71s6DXoYe2NPfRt7", "menu_url": "", "note": "No formal Google Maps storefront — sets up on the sidewalk at night for grilled wings & feet.", "cat": "street", "dishes": [{"slug": "chan-canh-ga-nuong", "name": "Chân cánh gà nướng", "role": "Night sidewalk setup at 21 Ngõ Gạch", "score": "7.75/10 (wings)"}]}, {"id": "cong-ca-phe-tran-phu", "name": "Cộng Cà Phê, 5 Trần Phú", "short_name": "Cộng Cà Phê", "area": "Hoàn Kiếm", "address_hint": "5 Trần Phú (plus branches everywhere)", "lat": 21.0301878, "lng": 105.8440565, "maps_url": "https://www.google.com/maps/place/C%E1%BB%99ng+C%C3%A0+Ph%C3%AA/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135ab207956fa6b:0xcd504dedc56e60de!8m2!3d21.0301878!4d105.8440565!16s%2Fg%2F11nbwv067q", "menu_url": "https://congcaphe.com/thucdon", "note": "Easy ubiquitous chain covering nâu đá, bạc xỉu, cốt dừa, and salted-cream coffee.", "cat": "coffee", "dishes": [{"slug": "ca-phe-nau-da", "name": "Cà phê nâu đá", "role": "Easy chain everywhere (+ Menu)", "score": "8.5/10"}, {"slug": "bac-xiu", "name": "Bạc xỉu", "role": "Easy chain everywhere (+ Menu)", "score": "Sweet / Mild"}, {"slug": "ca-phe-muoi", "name": "Cà phê muối", "role": "Listed as nâu kem muối (+ Menu)", "score": "8/10"}, {"slug": "ca-phe-cot-dua", "name": "Cà phê cốt dừa", "role": "Signature drink at Cộng Cà Phê (+ Menu)", "score": "7/10"}]}, {"id": "reng-reng-cafe", "name": "Reng Reng Café", "short_name": "Reng Reng Café", "area": "Old Quarter", "address_hint": "Lý Nam Đế, Old Quarter edge", "lat": 21.0385455, "lng": 105.8450397, "maps_url": "https://www.google.com/maps/place/Reng+Reng+Caf%C3%A9/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135abbe8c4984dd:0xe26587f2fa9b14f7!8m2!3d21.0385455!4d105.8450397!16s%2Fg%2F1pv1l1bnj", "menu_url": "", "note": "Go-to specialty café for nâu đá or bạc xỉu.", "cat": "coffee", "dishes": [{"slug": "ca-phe-nau-da", "name": "Cà phê nâu đá", "role": "Specialty nâu đá & bạc xỉu", "score": "8.5/10"}, {"slug": "bac-xiu", "name": "Bạc xỉu", "role": "Nâu đá or bạc xỉu", "score": "Sweet / Mild"}]}, {"id": "blackbird-coffee", "name": "Blackbird Coffee, 63B Lãn Ông", "short_name": "Blackbird Coffee", "area": "Old Quarter", "address_hint": "63B Lãn Ông (next door to Phở Gà Trộn Hạnh!)", "lat": 21.0353033, "lng": 105.8485326, "maps_url": "https://www.google.com/maps/place/Blackbird+Coffee/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135ab40e1226bcf:0xa6e304c322b8e70b!8m2!3d21.0353033!4d105.8485326", "menu_url": "", "note": "Great nâu đá; pair it right after dry chicken phở next door at 65B Lãn Ông.", "cat": "coffee", "dishes": [{"slug": "ca-phe-nau-da", "name": "Cà phê nâu đá", "role": "Great Old Quarter nâu đá (63B Lãn Ông)", "score": "8.5/10"}]}, {"id": "thai-yen-quan-thanh", "name": "Thái Yên, Quán Thánh", "short_name": "Thái Yên Café", "area": "Trúc Bạch", "address_hint": "Quán Thánh, Ba Đình", "lat": 21.042939, "lng": 105.8391546, "maps_url": "https://www.google.com/maps/place/THAIYEN+CAFE+-+CAFE+YEN+-+Qu%C3%A1n+Th%C3%A1nh/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135aba565d60de5:0x649f509cf7ad9562!8m2!3d21.042939!4d105.8391546", "menu_url": "https://thaiyencafe.com/pages/menu", "note": "Classic Vietnamese coffees plus cà phê muối (salted cream coffee).", "cat": "coffee", "dishes": [{"slug": "ca-phe-nau-da", "name": "Cà phê nâu đá", "role": "Normal coffees + salted coffee (+ Menu)", "score": "8.5/10"}, {"slug": "ca-phe-muoi", "name": "Cà phê muối", "role": "Quán Thánh (+ Menu)", "score": "8/10"}]}, {"id": "cafe-dinh", "name": "Café Đinh", "short_name": "Café Đinh", "area": "Hoàn Kiếm", "address_hint": "Đinh Tiên Hoàng, overlooking Hoàn Kiếm Lake", "lat": 21.0320036, "lng": 105.8521694, "maps_url": "https://www.google.com/maps/place/Cafe+Dinh/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135abbf8b1588c1:0x58689a7aebd1682d!8m2!3d21.0320036!4d105.8521694!16s%2Fg%2F1hm6bz5l2", "menu_url": "", "note": "Author's pick for an old-school, atmospheric Hanoi egg coffee.", "cat": "coffee", "dishes": [{"slug": "ca-phe-trung", "name": "Cà phê trứng", "role": "Author's pick: old-school classic by the lake", "score": "6.5–7.5/10"}]}, {"id": "loading-t-cafe", "name": "Loading T Café", "short_name": "Loading T Café", "area": "Old Quarter", "address_hint": "Chân Cầm, Old Quarter", "lat": 21.0305219, "lng": 105.8485013, "maps_url": "https://www.google.com/maps/place/Loading+T+caf%C3%A9/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135abdb9ffc1219:0x97909dbd1492fbf6!8m2!3d21.0305219!4d105.8485013", "menu_url": "", "note": "Colonial-house café right next to Phở 10 Lý Quốc Sư; known for egg coffee.", "cat": "coffee", "dishes": [{"slug": "ca-phe-trung", "name": "Cà phê trứng", "role": "Charming Old Quarter colonial house", "score": "6.5–7.5/10"}]}, {"id": "lermalermer", "name": "Lermalermer", "short_name": "Lermalermer", "area": "Hoàn Kiếm", "address_hint": "Yên Thế, Hoàn Kiếm", "lat": 21.0286573, "lng": 105.8402251, "maps_url": "https://www.google.com/maps/place/Lermalermer/@21.0475775,105.8108966,14z/data=!4m9!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m4!1s0x3135ab76bfb0291f:0x9d4a17b6b0f70c64!8m2!3d21.0286573!4d105.8402251", "menu_url": "", "note": "Egg coffee plus interesting creative signature drinks.", "cat": "coffee", "dishes": [{"slug": "ca-phe-trung", "name": "Cà phê trứng", "role": "Egg coffee + creative specialty drinks", "score": "6.5–7.5/10"}]}, {"id": "xoi-che-ba-thin", "name": "Xôi Chè Bà Thìn", "short_name": "Xôi Chè Bà Thìn", "area": "Old Quarter", "address_hint": "Bát Đàn, Old Quarter", "lat": 21.0337238, "lng": 105.8478252, "maps_url": "https://maps.app.goo.gl/87mdDvVVbxZnveam9", "menu_url": "", "note": "Iconic Hanoi dessert shop: get xôi chè plus cốm xào (and tào phớ / bánh trôi tàu).", "cat": "dessert", "dishes": [{"slug": "xoi-che", "name": "Xôi chè (+ Cốm xào at Bà Thìn)", "role": "Iconic Old Quarter dessert shop", "score": "7.5/10"}]}, {"id": "che-huong-hai", "name": "Chè Hương Hải, 85 Hàng Bạc", "short_name": "Chè Hương Hải", "area": "Old Quarter", "address_hint": "85 Hàng Bạc (Maps label says '93' — follow pin to #85)", "lat": 21.0338407, "lng": 105.852318, "maps_url": "https://www.google.com/maps/place/Ch%C3%A8+H%C6%B0%C6%A1ng+H%E1%BA%A3i+93+H%C3%A0ng+B%E1%BA%A1c+-+%C4%90%E1%BA%B7c+s%E1%BA%A3n+ch%C3%A8+ngon+nh%E1%BA%A5t+t%E1%BA%A1i+H%C3%A0+N%E1%BB%99i/@21.0475775,105.8108966,14z/data=!4m10!1m3!11m2!2syh1p4Bu-WmiemkgsdZjsDA!3e3!3m5!1s0x3135abbf7c38fc1b:0x10057ebf8bb640aa!8m2!3d21.0338407!4d105.852318!16s%2Fg%2F11c1p4fpf6", "menu_url": "https://order.ipos.vn/menu?pos_id=70370&pos_parent=BRAND-AIGI", "note": "One-stop Old Quarter shop for chè varieties and kem xôi dừa.", "cat": "dessert", "dishes": [{"slug": "che-suong-sa-hat-luu", "name": "Chè sương sa hạt lựu", "role": "85 Hàng Bạc — check menu (+ Menu & chè guide)", "score": "7.5–8.5/10"}, {"slug": "che-khuc-bach", "name": "Chè khúc bạch", "role": "85 Hàng Bạc (follow pin; Maps name says 93)", "score": "Popular pick"}, {"slug": "che-buoi", "name": "Chè bưởi", "role": "85 Hàng Bạc (+ Shop menu)", "score": "Popular pick"}, {"slug": "che-khoai-deo", "name": "Chè khoai dẻo", "role": "85 Hàng Bạc (+ Shop menu)", "score": "Popular pick"}, {"slug": "che-thai-sau-rieng", "name": "Chè Thái sầu riêng", "role": "85 Hàng Bạc (+ Shop menu)", "score": "For Durian-Curious"}, {"slug": "kem-xoi-dua", "name": "Kem xôi dừa", "role": "85 Hàng Bạc (follow pin; Maps says '93')", "score": "6.5/10"}]}];
       const STORAGE_KEY = "hanoi_food_2026_tried_v1";
 
       // Diacritic-insensitive normalization (handles Vietnamese đ/Đ too!)
@@ -4246,195 +4134,9 @@
       document.getElementById("vmClose").addEventListener("click", () => { vendorModal.hidden = true; });
       vendorModal.addEventListener("click", (e) => { if (e.target === vendorModal) vendorModal.hidden = true; });
 
-      // ============ INTERACTIVE HANOI SVG MAP ============
-      const CAT_COLOR = {
-        main: "#B83B28",
-        local: "#256448",
-        street: "#C88A1E",
-        coffee: "#5C3D2E",
-        dessert: "#8E4472",
-      };
-
-      const BOUNDS = {
-        central: { minLat: 21.004, maxLat: 21.062, minLng: 105.804, maxLng: 105.864 },
-        oldquarter: { minLat: 21.0235, maxLat: 21.0465, minLng: 105.8375, maxLng: 105.860 },
-      };
-
-      let mapZoom = "central";
-      let mapArea = "all";
-      let selectedSpotId = null;
-
-      function proj(lat, lng, b, W, H) {
-        const x = ((lng - b.minLng) / (b.maxLng - b.minLng)) * W;
-        const y = H - ((lat - b.minLat) / (b.maxLat - b.minLat)) * H;
-        return [x, y];
-      }
-
-      function polyPoints(coords, b, W, H) {
-        return coords.map(([la, ln]) => proj(la, ln, b, W, H).map(v => v.toFixed(1)).join(",")).join(" ");
-      }
-
-      // Simplified real geographic polygons for Hanoi landmarks
-      const HOAN_KIEM = [
-        [21.0315, 105.8512], [21.0319, 105.8529], [21.0300, 105.8537],
-        [21.0273, 105.8535], [21.0258, 105.8524], [21.0265, 105.8511], [21.0292, 105.8508]
-      ];
-      const TRUC_BACH = [
-        [21.0488, 105.8380], [21.0493, 105.8422], [21.0458, 105.8430],
-        [21.0434, 105.8404], [21.0445, 105.8375]
-      ];
-      const WEST_LAKE = [
-        [21.0620, 105.8040], [21.0620, 105.8380], [21.0550, 105.8378],
-        [21.0495, 105.8370], [21.0440, 105.8348], [21.0422, 105.8260],
-        [21.0455, 105.8165], [21.0510, 105.8110], [21.0575, 105.8060]
-      ];
-      const OLD_QUARTER_ZONE = [
-        [21.0418, 105.8442], [21.0418, 105.8555], [21.0315, 105.8560], [21.0305, 105.8442]
-      ];
-      const RED_RIVER = [
-        [21.062, 105.851], [21.048, 105.858], [21.034, 105.860], [21.018, 105.862], [21.004, 105.863]
-      ];
-
-      function renderMapAndDirectory() {
-        const b = BOUNDS[mapZoom];
-        const W = 680, H = 500;
-
-        // Water & zones
-        const waterColor = "#C9DCE3";
-        const waterStroke = "#9BBAC7";
-        const hkPts = polyPoints(HOAN_KIEM, b, W, H);
-        const tbPts = polyPoints(TRUC_BACH, b, W, H);
-        const wlPts = polyPoints(WEST_LAKE, b, W, H);
-        const oqPts = polyPoints(OLD_QUARTER_ZONE, b, W, H);
-        const rrPts = polyPoints(RED_RIVER, b, W, H);
-
-        const [hkLx, hkLy] = proj(21.0287, 105.8522, b, W, H);
-        const [oqLx, oqLy] = proj(21.0365, 105.8498, b, W, H);
-        const [tbLx, tbLy] = proj(21.0462, 105.8402, b, W, H);
-        const [wlLx, wlLy] = proj(21.0545, 105.8225, b, W, H);
-
-        const filteredSpots = SPOTS.filter(s => mapArea === "all" || s.area === mapArea);
-
-        // Plot pins
-        const pinsSvg = SPOTS.map((s, idx) => {
-          const inArea = mapArea === "all" || s.area === mapArea;
-          let lat = s.lat, lng = s.lng;
-          let isNorthInset = false;
-          if (lat > b.maxLat && mapZoom === "central") {
-            lat = b.maxLat - 0.0022;
-            isNorthInset = true;
-          }
-          if (lat < b.minLat || lat > b.maxLat || lng < b.minLng || lng > b.maxLng) return "";
-          const [px, py] = proj(lat, lng, b, W, H);
-          const col = CAT_COLOR[s.cat] || "#B83B28";
-          const sel = selectedSpotId === s.id;
-          const r = sel ? 8.5 : (s.dishes.length >= 2 ? 7 : 5.8);
-          const cls = `map-pin${sel ? " is-selected" : ""}${!inArea ? " is-dimmed" : ""}`;
-          const labelTag = sel || isNorthInset
-            ? `<g transform="translate(${px + 10},${py + 4})">
-                 <rect x="-4" y="-12" width="${Math.max(96, s.short_name.length * 6.8 + 14)}" height="18" rx="4" fill="#231A14" opacity="0.92"></rect>
-                 <text x="3" y="0" fill="#FFFDF9" font-size="10.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">${isNorthInset ? "↑ " : ""}${s.short_name}</text>
-               </g>`
-            : "";
-          return `<g class="${cls}" data-spot-id="${s.id}" tabindex="0" role="button" aria-label="${s.name}">
-            <title>${s.name} (${s.area}) — ${s.dishes.map(d => d.name).join(", ")}</title>
-            <circle class="pin-ring" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r + 5}" fill="none" stroke="${col}" stroke-width="2" opacity="${sel ? 0.9 : 0}"></circle>
-            <circle class="pin-dot" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r}" fill="${col}" stroke="#FFFDF9" stroke-width="1.8"></circle>
-            ${labelTag}
-          </g>`;
-        }).join("");
-
-        document.getElementById("hanoiSvgHost").innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive map of pinned Hanoi food spots">
-            <rect width="${W}" height="${H}" fill="#EDE6D6" />
-            <g stroke="#DFD5C2" stroke-width="1">
-              <line x1="0" y1="125" x2="${W}" y2="125"/><line x1="0" y1="250" x2="${W}" y2="250"/><line x1="0" y1="375" x2="${W}" y2="375"/>
-              <line x1="170" y1="0" x2="170" y2="${H}"/><line x1="340" y1="0" x2="340" y2="${H}"/><line x1="510" y1="0" x2="510" y2="${H}"/>
-            </g>
-            <polygon points="${oqPts}" fill="#E4D6BE" fill-opacity="0.65" stroke="#CBB799" stroke-dasharray="4 3" />
-            <polyline points="${rrPts}" fill="none" stroke="${waterColor}" stroke-width="26" stroke-linecap="round" />
-            <polygon points="${wlPts}" fill="${waterColor}" stroke="${waterStroke}" stroke-width="1.5" />
-            <polygon points="${tbPts}" fill="${waterColor}" stroke="${waterStroke}" stroke-width="1.5" />
-            <polygon points="${hkPts}" fill="${waterColor}" stroke="${waterStroke}" stroke-width="1.5" />
-
-            <text x="${oqLx.toFixed(1)}" y="${oqLy.toFixed(1)}" text-anchor="middle" fill="#8B7356" font-size="11" font-weight="700" letter-spacing="1.4" font-family="JetBrains Mono, monospace">OLD QUARTER</text>
-            <text x="${hkLx.toFixed(1)}" y="${(hkLy + 4).toFixed(1)}" text-anchor="middle" fill="#467080" font-size="10.5" font-weight="700" font-family="Be Vietnam Pro, sans-serif">Hoàn Kiếm Lake</text>
-            ${mapZoom === "central" ? `<text x="${wlLx.toFixed(1)}" y="${wlLy.toFixed(1)}" text-anchor="middle" fill="#467080" font-size="12" font-weight="700" font-family="Be Vietnam Pro, sans-serif">West Lake (Hồ Tây)</text>` : ""}
-            ${tbLy > 10 && tbLy < H - 10 ? `<text x="${tbLx.toFixed(1)}" y="${tbLy.toFixed(1)}" text-anchor="middle" fill="#467080" font-size="10" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Trúc Bạch</text>` : ""}
-
-            ${pinsSvg}
-          </svg>
-        `;
-
-        // Render Directory
-        const dirEl = document.getElementById("spotDirectory");
-        const sortedSpots = [...filteredSpots].sort((a, b) => b.dishes.length - a.dishes.length || a.name.localeCompare(b.name));
-        dirEl.innerHTML = sortedSpots.map(s => {
-          const sel = selectedSpotId === s.id ? " is-selected" : "";
-          const combo = s.dishes.length >= 2 ? `<span class="combo-badge">${s.dishes.length} dishes here</span>` : "";
-          const dishBtns = s.dishes.map(d =>
-            `<button type="button" class="dir-dish-btn" data-jump-dish="${d.slug}">${d.name}</button>`
-          ).join("");
-          const menuA = s.menu_url ? `<a href="${s.menu_url}" target="_blank" rel="noopener">Menu ↗</a>` : "";
-          return `<div class="dir-card${sel}" id="dir-${s.id}" data-spot-id="${s.id}">
-            <div class="dir-head">
-              <div class="dir-name">${s.name}</div>
-              ${combo}
-            </div>
-            <div class="dir-meta">${s.area} · ${s.address_hint}</div>
-            <div class="dir-note">${s.note}</div>
-            <div class="dir-dishes">${dishBtns}</div>
-            <div class="dir-links">
-              <a href="${s.maps_url}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
-              ${menuA}
-            </div>
-          </div>`;
-        }).join("");
-      }
-
-      document.getElementById("hanoiSvgHost").addEventListener("click", (e) => {
-        const pin = e.target.closest(".map-pin");
-        if (!pin) return;
-        selectedSpotId = pin.dataset.spotId;
-        renderMapAndDirectory();
-        const card = document.getElementById(`dir-${selectedSpotId}`);
-        if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-
-      document.getElementById("spotDirectory").addEventListener("click", (e) => {
-        const dishBtn = e.target.closest("[data-jump-dish]");
-        if (dishBtn) {
-          e.stopPropagation();
-          jumpToDish(dishBtn.dataset.jumpDish);
-          return;
-        }
-        if (e.target.closest("a")) return;
-        const card = e.target.closest(".dir-card");
-        if (!card) return;
-        selectedSpotId = card.dataset.spotId;
-        renderMapAndDirectory();
-      });
-
-      document.getElementById("areaChips").addEventListener("click", (e) => {
-        const chip = e.target.closest(".chip");
-        if (!chip) return;
-        mapArea = chip.dataset.area;
-        document.querySelectorAll("#areaChips .chip").forEach(c => c.classList.toggle("is-active", c.dataset.area === mapArea));
-        renderMapAndDirectory();
-      });
-
-      document.getElementById("mapZoomGroup").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-zoom]");
-        if (!btn) return;
-        mapZoom = btn.dataset.zoom;
-        document.querySelectorAll("#mapZoomGroup [data-zoom]").forEach(b => b.classList.toggle("is-active", b.dataset.zoom === mapZoom));
-        renderMapAndDirectory();
-      });
-
       // Initialize
       syncTriedUI();
       applyFilters();
-      renderMapAndDirectory();
     })();
   </script>
 </body>
